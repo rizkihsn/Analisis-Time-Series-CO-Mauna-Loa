@@ -1,4 +1,4 @@
-# TA-12: Time Series CO2 Mauna Loa, Hawaii
+# TA-11: Time Series CO2 Mauna Loa, Hawaii
 Rizki Hasan Fauzi (301240071)
 
 ## Notebook (VS Code)
