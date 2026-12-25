@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mauna Loa CO₂ | Analisis Time Series Konsentrasi CO₂ Atmosfer</title>
+  <meta name="description"
+    content="Penelitian analisis deret waktu konsentrasi karbon dioksida (CO₂) atmosfer berdasarkan data historis Observatorium Mauna Loa, Hawaii (1958–2017).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand" aria-label="Mauna Loa CO2 Home">
+        <span class="brand-dot"></span>
+        <span class="brand-text">MaunaLoa<span>CO₂</span></span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Navigasi utama">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#overview" class="nav-link" data-section="overview">Overview</a>
+        <a href="#trend" class="nav-link" data-section="trend">Trend</a>
+        <a href="#seasonality" class="nav-link" data-section="seasonality">Seasonality</a>
+        <a href="#stationarity" class="nav-link" data-section="stationarity">Stationarity</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-bg" id="hero-bg">
+        <canvas id="sea" aria-hidden="true"></canvas>
+        <div class="hero-gradient"></div>
+        <canvas id="atmo-canvas" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-left">
+          <div class="project-badge reveal-stagger">
+            <span class="pulse-dot"></span>
+            Analisis Time Series Konsentrasi CO₂ Atmosfer di Mauna Loa, Hawaii
+          </div>
+          <h1 class="hero-title reveal-stagger">
+            Understanding<br>
+            <span>Our Atmosphere</span>
+          </h1>
+          <p class="hero-subtitle reveal-stagger">
+            Exploring the historical patterns, seasonal variations, and long-term growth of atmospheric CO₂
+            concentration at Mauna Loa, Hawaii.
+          </p>
+          <div class="hero-actions reveal-stagger">
+            <a href="#overview" class="btn btn-primary">
+              Explore Research
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#trend" class="btn btn-glass">View Analysis</a>
+          </div>
+
+          <div class="hero-metrics reveal-stagger">
+            <div class="metric-item">
+              <span class="metric-val">1958–2017</span>
+              <span class="metric-lbl">Periode Pengamatan</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-val">708</span>
+              <span class="metric-lbl">Observasi Bulanan</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-val">+94.4 ppm</span>
+              <span class="metric-lbl">Kenaikan Historis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Asymmetric Carousel Panel -->
+        <div class="hero-right reveal-stagger">
+          <div class="carousel-card glass-panel" id="hero-carousel">
+            <div class="carousel-header">
+              <span class="carousel-tag" id="carousel-tag">01 / RESEARCH</span>
+              <div class="carousel-controls">
+                <button type="button" id="carousel-prev" class="ctl-btn" aria-label="Slide sebelumnya">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button type="button" id="carousel-next" class="ctl-btn" aria-label="Slide berikutnya">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="carousel-visual">
+              <canvas id="carousel-mini-chart"></canvas>
+            </div>
+
+            <div class="carousel-body">
+              <h2 class="carousel-title" id="carousel-title">Mauna Loa Research</h2>
+              <p class="carousel-desc" id="carousel-desc">Rekaman atmosfer paling konsisten di dunia sejak 1958 pada
+                ketinggian 3.397 mdpl.</p>
+              <a href="#overview" class="carousel-link" id="carousel-link">Pelajari selengkapnya →</a>
+            </div>
+
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Pilih slide penelitian">
+              <button type="button" class="dot active" data-slide="0" aria-label="Slide 1"></button>
+              <button type="button" class="dot" data-slide="1" aria-label="Slide 2"></button>
+              <button type="button" class="dot" data-slide="2" aria-label="Slide 3"></button>
+              <button type="button" class="dot" data-slide="3" aria-label="Slide 4"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#overview" class="scroll-indicator" aria-label="Gulir ke bagian Overview">
+        <span>Scroll to explore</span>
+        <div class="scroll-line"></div>
+      </a>
+    </section>
+
+    <!-- SECTION 1: OVERVIEW / RESEARCH INTRODUCTION -->
+    <section class="section section-light" id="overview">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">01 — Research Introduction</span>
+          <h2 class="section-title">Latar Belakang &amp; Metodologi Penelitian</h2>
+          <p class="section-lead">
+            Observatorium Mauna Loa di Hawaii menyediakan catatan pengukuran langsung konsentrasi karbon dioksida (CO₂)
+            atmosfer terpanjang di dunia. Penelitian ini memodelkan dan mengurai dinamika deret waktu CO₂ dari tahun
+            1958 hingga 2017.
+          </p>
+        </div>
+
+        <div class="overview-grid">
+          <div class="overview-story reveal">
+            <h3>Mengapa Mauna Loa?</h3>
+            <p>
+              Terletak di ketinggian 3.397 meter di tengah Samudra Pasifik yang jauh dari sumber polusi lokal, Mauna Loa
+              merepresentasikan kondisi rata-rata atmosfer belahan bumi utara secara akurat.
+            </p>
+            <p>
+              Dataset yang digunakan bersumber dari <strong>Scripps Institution of Oceanography / Kaggle</strong> dengan
+              total <strong>708 observasi bulanan</strong> (Maret 1958 – Februari 2017). Sebanyak 5 bulan yang hilang
+              telah diisi melalui interpolasi pada tahap <em>Data Cleaning &amp; Preprocessing</em>.
+            </p>
+
+            <div class="methodology-pills">
+              <span>Data Cleaning &amp; Preprocessing</span>
+              <span>Visual Inspection</span>
+              <span>Trend Analysis</span>
+              <span>Seasonal Decomposition</span>
+              <span>Residual Analysis</span>
+              <span>Rolling Mean &amp; Std</span>
+              <span>ADF Test</span>
+              <span>Differencing</span>
+            </div>
+          </div>
+
+          <div class="overview-stats reveal">
+            <div class="stat-tile">
+              <span class="stat-num">708</span>
+              <span class="stat-label">Total Bulan</span>
+              <span class="stat-sub">Mar 1958 – Feb 2017</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-num">313.21</span>
+              <span class="stat-label">Minimum (ppm)</span>
+              <span class="stat-sub">Oktober 1958</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-num">407.65</span>
+              <span class="stat-label">Maksimum (ppm)</span>
+              <span class="stat-sub">Mei 2016</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-num">6.40</span>
+              <span class="stat-label">Amplitudo (ppm)</span>
+              <span class="stat-sub">Siklus musiman tahunan</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-num">5</span>
+              <span class="stat-label">Bulan Diisi</span>
+              <span class="stat-sub">Interpolasi data hilang</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-num">0.30</span>
+              <span class="stat-label">Std Residual</span>
+              <span class="stat-sub">Variansi acak sangat kecil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CO2 TREND ANALYSIS -->
+    <section class="section section-dark" id="trend">
+      <div class="container">
+        <div class="split-header reveal">
+          <div>
+            <span class="eyebrow eyebrow-light">02 — Historical Trajectory</span>
+            <h2 class="section-title text-white">Analisis Tren Konsentrasi CO₂</h2>
+          </div>
+          <p class="section-lead text-mist">
+            Grafik historis menunjukkan peningkatan konsisten konsentrasi CO₂ atmosfer dari 313,21 ppm hingga menembus
+            407,65 ppm, dengan garis putih merepresentasikan rata-rata bergerak 12 bulan (<em>12-month moving
+              average</em>).
+          </p>
+        </div>
+
+        <div class="chart-stage glass-dark reveal">
+          <div class="chart-toolbar">
+            <div class="chart-legend">
+              <span class="legend-item"><i class="swatch swatch-co2"></i> Konsentrasi CO₂ Bulanan (ppm)</span>
+              <span class="legend-item"><i class="swatch swatch-trend"></i> Tren Rata-rata Bergerak 12 Bulan</span>
+            </div>
+            <div class="chart-readout" id="trend-readout">Arahkan kursor ke grafik untuk melihat nilai</div>
+          </div>
+          <div class="canvas-wrap canvas-tall">
+            <canvas id="chart-trend"></canvas>
+          </div>
+          <div class="chart-footer-stats">
+            <div><span>Minimum Historis</span><strong>313.21 ppm (1958-09)</strong></div>
+            <div><span>Maksimum Historis</span><strong>407.65 ppm (2016-06)</strong></div>
+            <div><span>Laju Kenaikan</span><strong>~1.60 ppm / tahun</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SEASONAL DECOMPOSITION -->
+    <section class="section section-mist" id="seasonality">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">03 — Seasonal Decomposition</span>
+          <h2 class="section-title">Dekomposisi Deret Waktu</h2>
+          <p class="section-lead">
+            Memisahkan deret waktu asli menjadi tiga komponen utama: <strong>Tren</strong> jangka panjang, pola
+            <strong>Musiman</strong> tahunan, dan <strong>Residual</strong> acak.
+          </p>
+        </div>
+
+        <div class="decomp-grid">
+          <!-- Trend Component -->
+          <article class="decomp-card reveal">
+            <div class="decomp-head">
+              <div>
+                <span class="decomp-tag">Komponen 01</span>
+                <h3>Trend Component</h3>
+              </div>
+              <span class="decomp-badge">Jangka Panjang</span>
+            </div>
+            <p class="decomp-desc">
+              Menangkap arah pergerakan sekuler CO₂ tanpa fluktuasi musiman. Terlihat akselerasi pertumbuhan yang stabil
+              dari dekade ke dekade.
+            </p>
+            <div class="chart-readout-sm" id="decomp-trend-readout">Hover grafik untuk detail</div>
+            <div class="canvas-wrap canvas-med">
+              <canvas id="chart-decomp-trend"></canvas>
+            </div>
+          </article>
+
+          <!-- Seasonal Component -->
+          <article class="decomp-card reveal">
+            <div class="decomp-head">
+              <div>
+                <span class="decomp-tag">Komponen 02</span>
+                <h3>Seasonal Component</h3>
+              </div>
+              <span class="decomp-badge">Siklus 12 Bulan</span>
+            </div>
+            <p class="decomp-desc">
+              Pola berulang setiap tahun akibat siklus fotosintesis vegetasi belahan bumi utara: memuncak pada
+              <strong>Mei (+3,06 ppm)</strong> dan terendah pada <strong>Oktober (-3,29 ppm)</strong>.
+            </p>
+            <div class="chart-readout-sm" id="decomp-season-readout">Hover grafik untuk detail</div>
+            <div class="canvas-wrap canvas-med">
+              <canvas id="chart-decomp-season"></canvas>
+            </div>
+          </article>
+
+          <!-- Residual Component -->
+          <article class="decomp-card decomp-wide reveal">
+            <div class="decomp-head">
+              <div>
+                <span class="decomp-tag">Komponen 03</span>
+                <h3>Residual Component</h3>
+              </div>
+              <span class="decomp-badge">Std = 0,30 ppm</span>
+            </div>
+            <p class="decomp-desc">
+              Sisa variasi setelah komponen tren dan musiman dipisahkan. Nilai residual berfluktuasi di sekitar nol
+              dengan standar deviasi sangat kecil (0,30 ppm), menandakan model dekomposisi mampu menjelaskan pola utama
+              dengan sangat baik.
+            </p>
+            <div class="chart-readout-sm" id="decomp-resid-readout">Hover grafik untuk detail</div>
+            <div class="canvas-wrap canvas-med">
+              <canvas id="chart-decomp-resid"></canvas>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: STATIONARITY ANALYSIS -->
+    <section class="section section-dark" id="stationarity">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow-light">04 — Stationarity &amp; ADF Test</span>
+          <h2 class="section-title text-white">Analisis Stasioneritas &amp; Differencing</h2>
+          <p class="section-lead text-mist">
+            Pengujian stasioneritas menggunakan <em>Rolling Mean</em>, <em>Rolling Standard Deviation</em>, dan
+            <em>Augmented Dickey-Fuller (ADF) Test</em> sebelum dan sesudah proses differencing.
+          </p>
+        </div>
+
+        <!-- ADF Status Comparison -->
+        <div class="adf-grid reveal">
+          <div class="adf-card adf-nonstationary">
+            <div class="adf-top">
+              <span class="status-pill status-warn">Tidak Stasioner</span>
+              <span class="adf-label">Data Asli (Original Series)</span>
+            </div>
+            <div class="adf-value">ADF p-value = 1.00</div>
+            <p>
+              Nilai p-value jauh di atas ambang batas 0,05. Mean terus meningkat seiring waktu (tren positif kuat) dan
+              terdapat pola musiman berulang.
+            </p>
+          </div>
+
+          <div class="adf-card adf-stationary">
+            <div class="adf-top">
+              <span class="status-pill status-ok">Stasioner</span>
+              <span class="adf-label">First + Seasonal Differencing (Lag 1 &amp; 12)</span>
+            </div>
+            <div class="adf-value">ADF p-value &lt; 0.001</div>
+            <p>
+              Setelah dilakukan <em>first differencing</em> (lag 1) dan <em>seasonal differencing</em> (lag 12),
+              rata-rata dan variansi menjadi stabil di sekitar nol sehingga memenuhi syarat stasioneritas.
+            </p>
+          </div>
+        </div>
+
+        <!-- Stationarity Charts -->
+        <div class="stationarity-charts">
+          <div class="chart-stage glass-dark reveal">
+            <div class="chart-toolbar">
+              <div class="chart-legend">
+                <span class="legend-item"><i class="swatch swatch-co2"></i> Rolling Mean (12 Bulan)</span>
+                <span class="legend-item"><i class="swatch swatch-accent"></i> Rolling Std Dev (12 Bulan)</span>
+              </div>
+              <div class="chart-readout" id="rolling-readout">Hover grafik untuk melihat nilai rolling</div>
+            </div>
+            <div class="canvas-wrap canvas-med">
+              <canvas id="chart-rolling"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-stage glass-dark reveal">
+            <div class="chart-toolbar">
+              <div class="chart-legend">
+                <span class="legend-item"><i class="swatch swatch-green"></i> Differenced Series (Lag 1 &amp; 12)</span>
+              </div>
+              <div class="chart-readout" id="diff-readout">Hover grafik untuk melihat nilai differencing</div>
+            </div>
+            <div class="canvas-wrap canvas-med">
+              <canvas id="chart-diff"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ABOUT -->
+    <section class="section section-about" id="about">
+      <div class="container">
+        <div class="about-card reveal">
+          <div class="about-info">
+            <span class="eyebrow">05 — Research Credits</span>
+            <h2>Tentang Penelitian</h2>
+            <p>
+              Proyek Pertemuan 12: Konsep Dasar Sistem Time Series EDA mata kuliah <strong>Pemodelan dan
+                Simulasi</strong> yang mengkaji dinamika deret waktu konsentrasi CO₂ atmosfer di Mauna Loa, Hawaii.
+            </p>
+          </div>
+          <div class="about-meta">
+            <div><span>Peneliti</span><strong>Rizki Hasan Fauzi</strong></div>
+            <div><span>NIM</span><strong>301240071</strong></div>
+            <div><span>Institusi</span><strong>Universitas Bale Bandung (UNIBBA)</strong></div>
+            <div><span>Sumber Data</span><strong>Scripps Institution of Oceanography / Kaggle</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Rizki Hasan Fauzi — Analisis Time Series CO₂ Mauna Loa</span>
+      <a href="#home">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
